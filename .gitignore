@@ -1,0 +1,53 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Byte-compiled / optimized / DLL files
+*.pyc
+*.pyo
+*.pyd
+
+# --- FastAPI / Uvicorn ---
+# Uvicorn reload artifacts
+*.log
+
+# --- Jinja2 Templates ---
+# (Templates should NOT be ignored unless you want to)
+# templates/  <-- do NOT ignore this
+
+# --- Environment variables ---
+.env
+.env.*
+
+# --- Cache / Build ---
+build/
+dist/
+pip-wheel-metadata/
+*.manifest
+*.spec
+
+# --- IDE / Editor ---
+# VS Code
+.vscode/
+# PyCharm
+.idea/
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+
+# --- Optional: ignore local data/models ---
+# If you store embeddings or model files locally
+data/
+models/

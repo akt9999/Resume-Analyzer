@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Documents</title>
+
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
+            body {
+                background: #f5f7fa;
+            }
+
+            .documents {
+                width: min(700px, 92%);
+                margin: 40px auto;
+            }
+
+            .upload-button {
+                background: white;
+                border: 2px solid #d9d9d9;
+                border-radius: 12px;
+                padding: 15px 25px;
+                font-size: 18px;
+                font-weight: 600;
+                color: #222;
+                cursor: pointer;
+                transition: .2s;
+                margin-bottom: 30px;
+            }
+
+            .upload-button:hover {
+                border-color: #2563eb;
+                color: #2563eb;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+            }
+
+            #pdf-upload {
+                display: none;
+            }
+
+            .question-form {
+                background: white;
+                padding: 30px;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+            }
+
+            label {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 16px;
+                font-weight: 600;
+                color: #222;
+            }
+
+            textarea,
+            select {
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 20px;
+                border: 1px solid #d9d9d9;
+                border-radius: 8px;
+                font-size: 16px;
+                background: white;
+            }
+
+            textarea {
+                height: 120px;
+                resize: vertical;
+            }
+
+            textarea:focus,
+            select:focus {
+                outline: none;
+                border-color: #2563eb;
+            }
+
+            .submit-button {
+                width: 100%;
+                padding: 13px;
+                border: none;
+                border-radius: 8px;
+                background: #2563eb;
+                color: white;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .submit-button:hover {
+                background: #1d4ed8;
+            }
+
+            .answer {
+                background: white;
+                padding: 30px;
+                margin-top: 30px;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+            }
+
+            .answer h2 {
+                margin-bottom: 15px;
+                font-size: 20px;
+                color: #222;
+            }
+
+            .answer p {
+                color: #444;
+                line-height: 1.6;
+                white-space: pre-wrap;
+            }
+        </style>
+    </head>
+
+    <body>
+        {% include "token_navbar.html" %}
+
+        <div class="documents">
+
+            <form action="/documents/create_document" method="POST" enctype="multipart/form-data">
+                <input
+                    type="file"
+                    id="pdf-upload"
+                    name="file"
+                    accept=".pdf,application/pdf"
+                    onchange="this.form.submit()"
+                >
+
+                <button
+                    type="button"
+                    class="upload-button"
+                    onclick="document.getElementById('pdf-upload').click()"
+                >
+                    Upload PDF
+                </button>
+            </form>
+
+            <form
+                class="question-form"
+                action="/documents/search"
+                method="POST"
+            >
+                <label for="question">Question</label>
+
+                <textarea
+                    id="question"
+                    name="question"
+                    placeholder="Ask a question about the document..."
+                    required
+                ></textarea>
+
+                <label for="document">Document</label>
+
+                <select id="document" name="document_id" required>
+                    <option value="" disabled selected>
+                        Select a document
+                    </option>
+
+                    {% for document in documents %}
+                        <option value="{{ document.id }}">
+                            {{ document.filename }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="submit-button">
+                    Ask Question
+                </button>
+            </form>
+
+            {% if answer %}
+                <div class="answer">
+                    <h2>Answer</h2>
+                    <p>{{ answer }}</p>
+                </div>
+            {% endif %}
+
+        </div>
+    </body>
+</html>

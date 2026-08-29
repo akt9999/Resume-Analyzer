@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f5f7fa;
+                color: #222;
+            }
+
+            .hero {
+                text-align: center;
+                padding: 80px 20px 60px;
+            }
+
+            .hero h1 {
+                font-size: 46px;
+                margin-bottom: 20px;
+            }
+
+            .hero p {
+                font-size: 19px;
+                color: #666;
+                max-width: 700px;
+                margin: 0 auto 40px;
+                line-height: 1.6;
+            }
+
+            .upload-box {
+                background-color: white;
+                width: 90%;
+                max-width: 650px;
+                margin: 0 auto;
+                padding: 45px;
+                border: 2px dashed #aaa;
+                border-radius: 12px;
+            }
+
+            .upload-box h2 {
+                margin-bottom: 10px;
+            }
+
+            .upload-box p {
+                color: #777;
+                margin-bottom: 25px;
+            }
+
+            .upload-button {
+                display: inline-block;
+                background-color: #222;
+                color: white;
+                padding: 13px 28px;
+                border-radius: 6px;
+                text-decoration: none;
+                font-size: 16px;
+            }
+
+            .upload-button:hover {
+                background-color: #4da6ff;
+            }
+
+            .features {
+                display: flex;
+                justify-content: center;
+                gap: 25px;
+                padding: 20px;
+                margin-bottom: 50px;
+            }
+
+            .feature {
+                background-color: white;
+                width: 280px;
+                padding: 25px;
+                border-radius: 10px;
+                text-align: center;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            }
+
+            .feature h3 {
+                margin-bottom: 10px;
+            }
+
+            .feature p {
+                color: #666;
+                line-height: 1.5;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        {% if token %}
+            {% include "token_navbar.html" %}
+        {% else %}
+            {% include "navbar.html" %}
+        {% endif %}
+
+        <section class="hero">
+
+            <h1>AI-Powered Resume Analysis</h1>
+
+            <p>
+                Upload candidate resumes and use AI to quickly analyze,
+                search, and understand applicant information. Resume Reader
+                uses your uploaded resumes as a knowledge base so you can
+                ask questions and find relevant candidate information.
+            </p>
+
+            <div class="upload-box">
+
+                <h2>Upload Candidate Resumes</h2>
+
+                <p>
+                    Add resumes to your company's knowledge base to begin
+                    analyzing and searching candidate information.
+                </p>
+
+                <a href="/upload" class="upload-button">
+                    Upload Resumes
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="features">
+
+            <div class="feature">
+                <h3>Centralized Resumes</h3>
+                <p>
+                    Keep candidate resumes in one searchable knowledge
+                    base instead of manually going through individual files.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>Ask Questions</h3>
+                <p>
+                    Ask questions about candidates and retrieve relevant
+                    information from their uploaded resumes using AI.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>Faster Screening</h3>
+                <p>
+                    Quickly find candidates with specific skills,
+                    experience, education, or qualifications.
+                </p>
+            </div>
+
+        </section>
+
+    </body>
+</html>
