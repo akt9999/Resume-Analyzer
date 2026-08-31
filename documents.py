@@ -115,12 +115,41 @@ def search(
         {
             "query_embedding": query_embedding,
             "match_document_id": document_id,
-            "match_count": 1
+            "match_count": 5
         }
     ).execute()
 
     if search.data:
-        answer = search.data[0]["content"]
+        # answer = search.data[0]["content"]
+        print("QUESTION: ", question)
+        for result in search.data:
+            print("\n--- RETRIEVED CHUNK ---")
+            print(result)
+
+        context = "\n\n---\n\n".join(
+            result["content"] for result in search.data
+        )
+
+        prompt = f"""
+Answer the user's question using only the context provided below.
+
+If the answer cannot be found in the context, say:
+"I couldn't find that information in the document."
+
+Context:{context}
+
+User question:
+{question}
+
+Answer:
+"""
+
+        response = gemini_client.models.generate_content(
+            model = "gemini-3.6-flash",
+            contents=prompt
+        )
+
+        answer = response.text
     else:
         answer = "No relevant content on this"
 
